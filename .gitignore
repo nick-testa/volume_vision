@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+config/calibration*.yaml
+config/reference_depth*.npz
+config/*.tmp
+*.tsbuildinfo
+
+# Local backups (old code copies, per-installation calibration scans)
+backups/

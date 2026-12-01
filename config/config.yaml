@@ -1,0 +1,86 @@
+active_camera: D405
+cameras:
+  D415:
+    type: realsense
+    model: D415
+    serial_number: '806312060317'
+    orientation: 0
+    align_depth_to_color: true
+    visual_preset: Default
+    depth_units_m: 0.0001
+    laser_power_mw: 360.0
+    disparity_shift: 30
+    auto_exposure: null
+    exposure_us: null
+    gain: null
+    warmup_frames: 15
+    mock_scene: bowl
+    reconnect_interval_s: 2.0
+    streams:
+      color:
+        enabled: true
+        width: 1280
+        height: 720
+        fps: 30
+      depth:
+        enabled: true
+        width: 1280
+        height: 720
+        fps: 30
+      infrared:
+        enabled: true
+        width: null
+        height: null
+        fps: null
+    depth_filters:
+      spatial: true
+      temporal: true
+      hole_filling: false
+      smoothing: false
+      smoothing_radius_px: 3
+      smoothing_edge_mm: 4.0
+  D405:
+    type: realsense
+    model: D405
+    serial_number: null
+    orientation: 0
+    align_depth_to_color: true
+    visual_preset: High Accuracy
+    depth_units_m: 0.0001
+    laser_power_mw: null
+    disparity_shift: 0
+    auto_exposure: false
+    exposure_us: 33000.0
+    gain: 16.0
+    warmup_frames: 15
+    mock_scene: bowl
+    reconnect_interval_s: 2.0
+    streams:
+      color:
+        enabled: true
+        width: 1280
+        height: 720
+        fps: 30
+      depth:
+        enabled: true
+        width: 1280
+        height: 720
+        fps: 30
+      infrared:
+        enabled: false
+        width: null
+        height: null
+        fps: null
+    depth_filters:
+      spatial: false
+      temporal: true
+      hole_filling: false
+      smoothing: true
+      smoothing_radius_px: 3
+      smoothing_edge_mm: 4.0
+display:
+  jpeg_quality: 80
+  max_fps: 30.0
+  depth_colormap: turbo
+  depth_min_m: null
+  depth_max_m: null

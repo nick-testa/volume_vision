@@ -1,0 +1,9 @@
+# Podman-only overrides, added automatically by `make <target> podman`.
+services:
+  backend:
+    # Rootless Podman can only reach devices the host user can. keep-groups
+    # carries the user's host groups (e.g. video, plugdev) into the container
+    # so the camera's device nodes are accessible. Also install the RealSense
+    # udev rules on the host (see README). Requires the crun runtime.
+    group_add:
+      - keep-groups

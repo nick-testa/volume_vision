@@ -1,0 +1,37 @@
+# Works with Docker (`make up`) and Podman (`make up podman`, which also layers
+# docker-compose.podman.yml on top).
+services:
+  backend:
+    build: ./backend
+    image: volume-vision-backend
+    container_name: volume-vision-backend
+    restart: unless-stopped
+    # USB camera access. /dev is mounted (not individual devices) so the camera
+    # can be unplugged/replugged or swapped without restarting the container.
+    privileged: true
+    volumes:
+      - /dev:/dev
+      # :z relabels for SELinux hosts (Fedora/RHEL); a no-op elsewhere
+      - ./config:/app/config:z
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "${BACKEND_PORT:-8011}:8000"
+    # Defined here rather than in the Dockerfile: Podman's default (OCI) image
+    # format drops Dockerfile HEALTHCHECKs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    image: volume-vision-frontend
+    container_name: volume-vision-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
